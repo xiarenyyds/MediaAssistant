@@ -1,32 +1,33 @@
-# MediaAssistant
+# MDCx 媒体助手
 
-MDCx 的 Emby 媒体助手，提供影片操作菜单、封面处理、演员搜索、批量计划任务和本机外部播放器入口。
+连接 MDCx-Rust 与 Emby／Jellyfin，提供双向通信、演员管理、资料与封面更新，以及章节图片登记。
 
-[下载 MediaAssistant](https://github.com/xiarenyyds/MediaAssistant/releases/latest/download/MediaAssistant.dll) · [安装与使用](docs/INSTALLATION.md) · [更新日志](CHANGELOG.md)
+[最新发布](https://github.com/xiarenyyds/MediaAssistant/releases/latest) · [安装与使用](docs/INSTALLATION.md) · [更新日志](https://github.com/xiarenyyds/MediaAssistant/releases) · [MDCx-Rust](https://github.com/xiarenyyds/MDCx-Rust)
 
-## 安装
+## 下载与安装
 
-1. 将 `MediaAssistant.dll` 放入 Emby 插件目录，重启 Emby 后打开网页。Docker 通常为容器内 `/config/plugins` 对应的宿主机目录。
-2. 打开 MDCx 主菜单“媒体助手”，生成令牌，配置监听；路径不同时再添加路径映射，路径相同且可访问时无需添加。点击底部“保存”，再点击“开始监听”。
-3. 在 Emby 媒体助手设置中填写可访问的 MDCx 地址及令牌，分别选择各批量任务允许操作的媒体库。
+| 媒体服务器 | 插件文件 |
+| --- | --- |
+| Emby 4.9 及兼容的较新版本（.NET 8） | [MediaAssistant.dll](https://github.com/xiarenyyds/MediaAssistant/releases/latest/download/MediaAssistant.dll) |
+| Jellyfin 12.4（.NET 10） | [MediaAssistant.Jellyfin.dll](https://github.com/xiarenyyds/MediaAssistant/releases/latest/download/MediaAssistant.Jellyfin.dll) |
+
+将对应 DLL 放入媒体服务器插件目录并重启。Docker 通常为 `/config/plugins` 对应的宿主机目录。两个平台使用各自的 DLL，不要交叉安装；每个平台的 Windows、Linux、macOS 使用同一份对应 DLL。
+
+在插件设置底部生成访问令牌，然后在 MDCx“媒体助手 → 连接设置”填写媒体服务器地址与令牌，点击“开始连接”。连接长期保存、重启恢复、断线重连，无需另填 MDCx 地址或媒体服务器 API 密钥。
 
 ## 功能
 
 | 入口 | 功能 |
 | --- | --- |
-| 单部影片菜单 | 完整刮削、重读本地元数据、搜索封面、编辑封面、翻译标题和简介 |
-| 演员菜单 | 搜索资料，选择头像和背景图，替换简介 |
-| 计划任务 | 背景图质量洗版、批量翻译、重读本地 NFO、检查插件更新 |
-| Emby Web 详情页 | 按当前设备显示可用的外部播放器入口，可在插件设置中开关及多选 |
+| 影片菜单 | 重新完整刮削、刷新元数据/封面/章节、重新生成封面、提取章节、翻译标题和简介 |
+| 媒体库及文件夹菜单 | 确认后递归刷新本地资料，或提交批量章节、翻译任务 |
+| 演员菜单 | 更新演员信息，由 MDCx 按演员管理设置获取及同步资料和图片 |
+| MDCx 媒体助手 | 演员管理、NFO 洗版、批量翻译、章节提取与登记 |
+| 计划任务 | 每天凌晨 4 点检查并安装当前平台插件新版，重启媒体服务器后生效 |
+| Emby Web 详情页 | 按设备显示可选外部播放器入口；Jellyfin 暂未提供此入口 |
 
-插件向 MDCx 发送路径和命令，由后端处理并保存 NFO、图片，再通知 Emby 读取。不注册影片元数据或图片刮削器。重读本地 NFO 和检查插件更新不要求 MDCx 在线；其他后端任务要求 MDCx 运行且媒体路径可访问。
+刮削、图片、章节、翻译和演员任务交由 MDCx 后端执行，使用已保存的设置；日志在 MDCx“日志管理 → 媒体助手”中查看。刷新元数据/封面/章节由宿主读取本地文件、按变化刷新，不要求 MDCx 在线，日志保存在媒体服务器中。
 
-封面洗版只检查背景图，默认最低 800×535、0 KB；合格时跳过。需要替换时更新由它派生的封面及缩略图，独立图片保留。Amazon 竖版封面按后端设置处理。
+插件操作原位更新 NFO、图片和章节，不移动或重命名视频。批量封面洗版由 MDCx“封面设置”负责。插件不注册远程影片刮削器，也不直接修改宿主数据库。
 
-## 运行要求与日志
-
-基于 Emby 4.9 / .NET 8，已在 Docker Emby 4.10.2.0 测试；各平台使用同一个 DLL。网页菜单及播放器入口适用于 Emby Web。
-
-后端任务记录位于 MDCx“日志管理 → 媒体助手”；Emby 侧任务日志位于其日志目录的 `plugin/` 子目录。
-
-发布附件仅包含 DLL 和 `SHA256SUMS.txt`；文档直接在本仓库阅读。
+发布附件为两个平台的 DLL 与 `SHA256SUMS.txt`。自动更新验证文件 SHA-256、程序集名称及版本，失败保留旧版，不降级或重复安装。
