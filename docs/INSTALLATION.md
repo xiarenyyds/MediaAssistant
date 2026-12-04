@@ -67,6 +67,8 @@ Emby、Jellyfin 插件设置提供“隐藏详情页导演”开关，默认关�
 
 ## 外部播放器
 
-Emby Web 可按设备显示 PotPlayer、IINA、Infuse、SenPlayer、nPlayer、VLC、MX Player 等入口，需要浏览器所在设备安装对应播放器。无需 MDCx 在线，播放使用媒体服务器的流地址，不映射本地路径、不自动转码，不回传播放进度。Jellyfin 暂未提供外部播放器入口。
+Emby／Jellyfin Web 在影片、单集和视频详情页按当前设备显示外部播放器入口，需要浏览器所在设备安装对应播放器：Windows 使用 PotPlayer，macOS 使用 IINA、Infuse、SenPlayer、VidHub，iOS／iPadOS 使用 Infuse、nPlayer、VLC、SenPlayer、VidHub，Android 使用 nPlayer、VLC、MX Player 或 MX Player Pro。
+
+插件设置中可关闭“启用第三方播放器”，或多选“显示的播放器”；全部取消则隐藏入口，保存后刷新网页生效。存在多个媒体版本时可下拉选择。无需 MDCx 在线，播放使用媒体服务器的流地址，不映射本地路径、不自动转码，不回传播放进度；网页不能检测播放器是否已安装。
 
 [返回首页](../README.md) · [更新日志](https://github.com/xiarenyyds/MediaAssistant/releases) · [MDCx-Rust](https://github.com/xiarenyyds/MDCx-Rust)
