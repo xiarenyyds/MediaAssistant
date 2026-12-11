@@ -2,7 +2,7 @@
 
 ## 安装
 
-从[最新发布](https://github.com/xiarenyyds/MediaAssistant/releases/latest)下载对应 DLL：Emby 使用 `MediaAssistant.dll`，Jellyfin 使用 `MediaAssistant.Jellyfin.dll`。放入媒体服务器插件目录并重启，Docker 通常对应 `/config/plugins`。可用 `SHA256SUMS.txt` 校验文件完整性。
+从[最新发布](https://github.com/xiarenyyds/MediaAssistant/releases/latest)下载对应 DLL：Emby 使用 `MediaAssistant.dll`，Jellyfin 使用 `MediaAssistant.Jellyfin.dll`。Emby Docker 通常放入 `/config/plugins`，LinuxServer Jellyfin 通常放入 `/config/data/plugins/MediaAssistant`，以服务器实际数据目录为准，复制后重启。可用 `SHA256SUMS.txt` 校验文件完整性。
 
 Emby 版基于 Emby 4.9／.NET 8，Jellyfin 版基于 Jellyfin 12.4／.NET 10。主程序不附带插件，不要把两端 DLL 互相替换。
 
@@ -10,10 +10,14 @@ Emby 版基于 Emby 4.9／.NET 8，Jellyfin 版基于 Jellyfin 12.4／.NET 10。
 
 1. 在媒体服务器插件设置底部生成访问令牌。
 2. 打开 MDCx“媒体助手 → 连接设置”，填写 MDCx 能访问的媒体服务器地址，如 `http://192.168.1.10:8096`，以及插件令牌。
-3. 点击“开始连接”，确认显示服务器名称与版本。连接设置和 32 位长期令牌保存在本地，重启恢复、断线重连。反向代理需要允许 WebSocket。
+3. 点击“开始连接”，确认显示服务器名称与版本，通过 MDCx 底部保存按钮持久保存。32 位令牌长期有效，保存后重启恢复、断线重连。反向代理需要允许 WebSocket。
 4. 需要时添加路径映射并保存。MDCx 必须能够读写对应共享目录。
 
 无需另填媒体服务器 API 密钥。Docker 内的 `127.0.0.1` 指向容器自身，应填写容器能访问的服务器地址。插件令牌与 MDCx 网页登录令牌独立。
+
+API Key 与访问令牌为独立字段，可同时填写，均有值时优先访问令牌。只填 API Key 可单向查询和修改服务器资料；安装插件后也可登记本地章节、刷新 NFO／图片和通知文件变化。服务器菜单向 MDCx 下发任务需要访问令牌。演员及影片收藏使用连接设置里填写的用户 ID。
+
+标准资料、收藏、头像及影片封面请求通过已认证通道转发到服务器本机原生 HTTP API，返回原始响应。插件自动管理内部原生凭据，不返回 MDCx，解除授权时一并删除。章节及本地资料刷新等扩展继续由插件实现。升级时请同时更新 MDCx 和对应插件并重启媒体服务器。
 
 “断开连接”保留地址与令牌，便于再次连接；插件中解除授权会使旧令牌失效。生成按钮显示已有有效令牌，不会反复更换凭据。
 

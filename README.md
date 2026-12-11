@@ -11,9 +11,11 @@
 | Emby 4.9 及兼容的较新版本（.NET 8） | [MediaAssistant.dll](https://github.com/xiarenyyds/MediaAssistant/releases/latest/download/MediaAssistant.dll) |
 | Jellyfin 12.4（.NET 10） | [MediaAssistant.Jellyfin.dll](https://github.com/xiarenyyds/MediaAssistant/releases/latest/download/MediaAssistant.Jellyfin.dll) |
 
-将对应 DLL 放入媒体服务器插件目录并重启。Docker 通常为 `/config/plugins` 对应的宿主机目录。两个平台使用各自的 DLL，不要交叉安装；每个平台的 Windows、Linux、macOS 使用同一份对应 DLL。
+将对应 DLL 放入媒体服务器插件目录并重启。Emby Docker 通常为 `/config/plugins`，LinuxServer Jellyfin 通常为 `/config/data/plugins/MediaAssistant`，以实际数据目录为准。两个平台使用各自的 DLL，不要交叉安装；每个平台的 Windows、Linux、macOS 使用同一份对应 DLL。
 
 在插件设置底部生成访问令牌，然后在 MDCx“媒体助手 → 连接设置”填写媒体服务器地址与令牌，点击“开始连接”。连接长期保存、重启恢复、断线重连，无需另填 MDCx 地址或媒体服务器 API 密钥。
+
+标准资料、收藏及图片请求经令牌通道转发至服务器本机原生 API；插件自动管理内部凭据，用户无需额外创建，解除授权时一并清理。章节及本地资料刷新保留扩展接口。升级此功能需同步更新 MDCx 与对应插件并重启媒体服务器。
 
 ## 功能
 
