@@ -37,3 +37,5 @@
 Emby 的封面版本标签复用 MDCx 已保存的水印素材、大小和位置，默认每小时同步，也可手动同步。图片被请求时按需生成展示缓存，原图保持不变；完成同步后 MDCx 离线仍可展示。详细设置见[封面设置](docs/INSTALLATION.md#emby-封面设置)。
 
 发布附件为两个平台的 DLL 与 `SHA256SUMS.txt`。自动更新验证文件 SHA-256、程序集名称及版本，失败保留旧版，不降级或重复安装。
+
+[安装与使用](https://github.com/xiarenyyds/MDCx-Rust/blob/main/docs/INSTALLATION.md) · [历史版本](https://github.com/xiarenyyds/MDCx-Rust/releases) · [Docker 使用说明](https://github.com/xiarenyyds/MDCx-Rust/blob/main/docs/DOCKER.md) · [Emby / Jellyfin 插件](https://github.com/xiarenyyds/MediaAssistant) · [数据库](https://github.com/xiarenyyds/databases) · [TG 交流群](https://t.me/mdcx_rust)
